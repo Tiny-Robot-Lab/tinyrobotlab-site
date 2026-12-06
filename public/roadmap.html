@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Current Capabilities &amp; Roadmap — Tiny Robot Lab</title>
-  <meta name="description" content="Current Tiny Agent Lab release capabilities, verified v0.5.0 tool-use work, and documented runtime boundaries within the Tiny Robot Lab learning project.">
+  <meta name="description" content="Current Tiny Agent Lab release capabilities, v0.6.0 multi-agent collaboration, and documented runtime boundaries within the Tiny Robot Lab learning project.">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Current Capabilities &amp; Roadmap — Tiny Robot Lab">
-  <meta property="og:description" content="Current Tiny Agent Lab release capabilities, verified v0.5.0 tool-use work, and documented runtime boundaries within the Tiny Robot Lab learning project.">
+  <meta property="og:description" content="Current Tiny Agent Lab release capabilities, v0.6.0 multi-agent collaboration, and documented runtime boundaries within the Tiny Robot Lab learning project.">
   <meta property="og:url" content="https://tinyrobotlab.com/roadmap.html">
   <meta property="og:image" content="assets/logo.png">
 
@@ -72,14 +72,174 @@
         <dl class="roadmap-status-strip" aria-label="Release and milestone status">
           <div>
             <dt>Latest release</dt>
-            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.5.0"><code>v0.5.0</code></a></dd>
+            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.0"><code>v0.6.0</code></a></dd>
           </div>
           <div>
             <dt>Released milestone</dt>
-            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/milestone/3">v0.5.0 - Tool-Using Agents</a> <span class="roadmap-status">Released</span></dd>
+            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/milestone/4">v0.6.0 - Multi-Agent Collaboration</a> <span class="roadmap-status">Released</span></dd>
           </div>
         </dl>
       </header>
+
+      <section class="section roadmap-section">
+        <div class="section-header">
+          <h2 class="section-title">Released: v0.6.0 - Multi-Agent Collaboration</h2>
+          <p class="section-lead">
+            v0.6.0 — Multi-Agent Collaboration is published. A Research parent can delegate bounded Analysis work and resume from the results, with the platform owning lineage, lifecycle, and barrier state. See the <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.0">v0.6.0 release</a>.
+          </p>
+        </div>
+        <div class="roadmap-table-wrap">
+          <table class="roadmap-table">
+            <caption>Released capabilities and representative v0.6.0 evidence</caption>
+            <thead>
+              <tr>
+                <th scope="col">Work area</th>
+                <th scope="col">Verified state</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Delegation waves</th>
+                <td>
+                  <p>Implemented: platform-accepted bounded Research-to-Analysis waves with platform-owned lineage and one wave per root. Delegation is enabled by deployment configuration; General Worker tasks do not delegate.</p>
+                  <p class="roadmap-evidence">Tests: <code>test_e2e_delegation_wave_demo.py</code>, <code>test_e2e_delegation_orchestration.py</code></p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Barrier resolution</th>
+                <td>
+                  <p>Implemented: the public demonstration uses an authoritative <code>WAIT_ALL</code> barrier, resolving <code>SATISFIED</code> once every required child reaches a terminal outcome — including children that failed or timed out. Adverse outcomes are decided by the same authority, never by agent assertion.</p>
+                  <p class="roadmap-evidence">Test: <code>test_e2e_adverse_lifecycle_demo.py</code></p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Parent yield and resumption</th>
+                <td>
+                  <p>Implemented: the Research parent yields while children run, then a Research Agent executes the released continuation as a new fenced turn — possibly a different runtime instance than the initial turn.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Contribution aggregation</th>
+                <td>
+                  <p>Implemented: resumed synthesis consumes the accepted authoritative child outcomes. Barrier evaluation never inspects result content.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Collaboration Lifecycle</th>
+                <td>
+                  <p>Implemented: a visitor-facing console card reading the authoritative collaboration projection — parent, wave, barrier, children, and contributions.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Authenticated trace</th>
+                <td>
+                  <p>Implemented separately: the full cross-agent trace is a credentialed API the public console does not call. The non-real-time Execution Story view is not part of this release.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Reachability foundations</th>
+                <td>
+                  <p>Implemented as foundations: durable reachability metadata is maintained, but runtime discovery and recovery from those indexes is not activated. Owned by <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/281">Issue #281</a>.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section roadmap-section">
+        <div class="section-header">
+          <h2 class="section-title">Boundaries of this release</h2>
+          <p class="section-lead">
+            What v0.6.0 does not do. These are limits I know about, not claims about agent systems in general.
+          </p>
+        </div>
+        <ul class="roadmap-boundaries">
+          <li>
+            <strong>Delegation is configuration, not a per-task choice.</strong>
+            <p>The demonstration delegates Research-routed tasks because the deployment is configured that way. General Worker tasks do not delegate.</p>
+          </li>
+          <li>
+            <strong>One Analysis runtime means sequential child work is possible.</strong>
+            <p>The three children are independently governed, but with a single runtime they may run one after another rather than at the same time.</p>
+          </li>
+          <li>
+            <strong>The public console does not expose the authenticated trace.</strong>
+            <p>Visitors see the Collaboration Lifecycle card. The credentialed trace API is a separate surface.</p>
+          </li>
+          <li>
+            <strong>No Execution Story yet.</strong>
+            <p>The non-real-time execution-tree view is post-v0.6.0 work, as is runtime discovery and recovery activation.</p>
+          </li>
+          <li>
+            <strong>Experimental learning project, not production-ready.</strong>
+            <p>v0.6.0 was demonstrated through a clean-checkout deployment and live smoke tests. That is evidence for learning, not a production claim.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section roadmap-section">
+        <div class="section-header">
+          <h2 class="section-title">Released: v0.5.0 - Tool-Using Agents</h2>
+          <p class="section-lead">
+            v0.5.0 — Tool-Using Agents is a prior release. It includes implemented and tested tool-use foundations. General tool use is not yet integrated into the agent task runtime.
+          </p>
+        </div>
+        <div class="roadmap-table-wrap">
+          <table class="roadmap-table">
+            <caption>Released capabilities and representative v0.5.0 test evidence</caption>
+            <thead>
+              <tr>
+                <th scope="col">Work area</th>
+                <th scope="col">Verified state</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Discovery and MCP</th>
+                <td>
+                  <p>Implemented: shared tool contracts and registry, category-scoped discovery, MCP clients for stdio and Streamable HTTP, and a selectable Tavily-over-MCP Research Agent executor.</p>
+                  <p class="roadmap-evidence">Tests: <code>test_tool_discovery.py</code>, <code>test_mcp_client.py</code>, <code>test_mcp_http_client.py</code>, <code>test_mcp_tavily_executor.py</code></p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Selection and coordination</th>
+                <td>
+                  <p>Implemented and unit tested: deterministic tool selection, an explicit no-tool outcome, bounded argument correction, and coordination for at most one invocation.</p>
+                  <p class="roadmap-evidence">Tests: <code>test_tool_selection.py</code>, <code>test_tool_coordination.py</code></p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Agent-runtime integration</th>
+                <td>
+                  <p>Still incomplete: no existing service calls the generic coordinator. General agent-driven tool execution is therefore not part of the task runtime. The fixed Tavily-over-MCP research executor is separate.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Authorization and audit</th>
+                <td>
+                  <p>Implemented in the shared coordination path: exact-tool, default-deny grants and required audit delivery before invocation. This is an authorization boundary, not a sandbox.</p>
+                  <p class="roadmap-evidence">Test: <code>test_tool_authorization.py</code></p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Telemetry and console</th>
+                <td>
+                  <p>A terminal tool-execution event contract and Prototype Console rendering are implemented. The optional coordinator telemetry callback is not wired into the normal service task flows, so rendering support does not establish that those flows emit tool events.</p>
+                  <p class="roadmap-evidence">Tests: <code>test_tool_coordination.py</code>, <code>test_presentation.py</code></p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Completed tracking</th>
+                <td>
+                  <p><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/30">Tiny-Robot-Lab/autonomous-agent-lab#30</a> is closed, with deterministic unit/contract/policy coverage for unavailable-tool and tool-failure behavior. Current main already has focused unit cases for no match, a closed MCP client, invocation failures, and authorization denial; these do not establish end-to-end bounded-tool integration into the agent task runtime.</p>
+                  <p class="roadmap-evidence">Milestone status: Released; see the <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.5.0">v0.5.0 release</a>.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section class="section roadmap-section">
         <div class="section-header">
@@ -169,78 +329,19 @@
 
       <section class="section roadmap-section">
         <div class="section-header">
-          <h2 class="section-title">Released: v0.5.0 - Tool-Using Agents</h2>
-          <p class="section-lead">
-            v0.5.0 — Tool-Using Agents is published. It includes implemented and tested tool-use foundations. General tool use is not yet integrated into the agent task runtime.
-          </p>
-        </div>
-        <div class="roadmap-table-wrap">
-          <table class="roadmap-table">
-            <caption>Released capabilities and representative v0.5.0 test evidence</caption>
-            <thead>
-              <tr>
-                <th scope="col">Work area</th>
-                <th scope="col">Verified state</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Discovery and MCP</th>
-                <td>
-                  <p>Implemented: shared tool contracts and registry, category-scoped discovery, MCP clients for stdio and Streamable HTTP, and a selectable Tavily-over-MCP Research Agent executor.</p>
-                  <p class="roadmap-evidence">Tests: <code>test_tool_discovery.py</code>, <code>test_mcp_client.py</code>, <code>test_mcp_http_client.py</code>, <code>test_mcp_tavily_executor.py</code></p>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Selection and coordination</th>
-                <td>
-                  <p>Implemented and unit tested: deterministic tool selection, an explicit no-tool outcome, bounded argument correction, and coordination for at most one invocation.</p>
-                  <p class="roadmap-evidence">Tests: <code>test_tool_selection.py</code>, <code>test_tool_coordination.py</code></p>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Agent-runtime integration</th>
-                <td>
-                  <p>Still incomplete: no existing service calls the generic coordinator. General agent-driven tool execution is therefore not part of the task runtime. The fixed Tavily-over-MCP research executor is separate.</p>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Authorization and audit</th>
-                <td>
-                  <p>Implemented in the shared coordination path: exact-tool, default-deny grants and required audit delivery before invocation. This is an authorization boundary, not a sandbox.</p>
-                  <p class="roadmap-evidence">Test: <code>test_tool_authorization.py</code></p>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Telemetry and console</th>
-                <td>
-                  <p>A terminal tool-execution event contract and Prototype Console rendering are implemented. The optional coordinator telemetry callback is not wired into the normal service task flows, so rendering support does not establish that those flows emit tool events.</p>
-                  <p class="roadmap-evidence">Tests: <code>test_tool_coordination.py</code>, <code>test_presentation.py</code></p>
-                </td>
-              </tr>
-              <tr>
-                <th scope="row">Completed tracking</th>
-                <td>
-                  <p><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/30">Tiny-Robot-Lab/autonomous-agent-lab#30</a> is closed, with deterministic unit/contract/policy coverage for unavailable-tool and tool-failure behavior. Current main already has focused unit cases for no match, a closed MCP client, invocation failures, and authorization denial; these do not establish end-to-end bounded-tool integration into the agent task runtime.</p>
-                  <p class="roadmap-evidence">Milestone status: Released; see the <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.5.0">v0.5.0 release</a>.</p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="section roadmap-section">
-        <div class="section-header">
           <h2 class="section-title">What’s Next</h2>
           <p class="section-lead">
-            v0.6.0 is the next planned milestone. The milestones below are my current direction, not fixed promises; experiments and lessons may change the path.
+            The next priority after v0.6.0 is described first, without a version assignment. The milestones below are my current direction, not fixed promises; experiments and lessons may change the path.
           </p>
         </div>
         <ul class="roadmap-boundaries">
           <li>
-            <strong><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/milestone/4">v0.6.0 — Multi-Agent Collaboration</a> <span class="roadmap-status">Planned</span></strong>
-            <p>Allow multiple specialist agents to contribute independently to a larger goal, coordinated by the platform into one observable execution.</p>
+            <strong>Next priority: Execution Story <span class="roadmap-status">Next</span></strong>
+            <p>A non-real-time execution-tree view that helps visitors understand what a collaborative task did, in what order, and why. This work is not assigned to a release version yet.</p>
+          </li>
+          <li>
+            <strong>Runtime work discovery and recovery <span class="roadmap-status">Planned</span></strong>
+            <p>Activate runtime discovery and recovery from the reachability foundations v0.6.0 already records. Owned by <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/281">Issue #281</a>; the capability is not active yet.</p>
           </li>
           <li>
             <strong><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/milestone/5">v0.7.0 — Planning and Multi-Step Work</a> <span class="roadmap-status">Planned</span></strong>

@@ -117,6 +117,40 @@
         </article>
       </section>
 
+      <section class="section learning-story" aria-labelledby="issue-289-title">
+        <article class="learning-note">
+          <p class="learning-note-meta">
+            Lab note 02 /
+            <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/issues/289" target="_blank" rel="noopener noreferrer">Issue #289</a>
+            · Fixed in
+            <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/pull/290" target="_blank" rel="noopener noreferrer">PR #290</a>
+          </p>
+          <h2 id="issue-289-title">A green suite did not catch a packaging defect</h2>
+
+          <h3>What happened?</h3>
+          <p>
+            Shortly before the v0.6.0 release, a deployment rebuilt from a clean checkout failed: the application containers could not read their own source. The checkout's restrictive file modes had been carried into the image, so once the runtime correctly dropped to its unprivileged identity, the code it needed was unreadable. The security boundary was working as intended — the packaging was wrong, not the boundary.
+          </p>
+
+          <h3>Why did the existing checks miss it?</h3>
+          <p>
+            Tests, independent review, CI, and CodeQL had all passed, but every one of those layers ran against a live checkout with ordinary permissions. None of them reproduced what a fresh deployment does: build an image from restrictive sources and start it as an unprivileged user. The defect lived in the gap between the test environment and the deployment environment.
+          </p>
+
+          <h3>What changed?</h3>
+          <p>
+            The fix made image ownership and permissions deterministic at build time instead of inheriting whatever modes the checkout happened to have. A Docker-backed regression test now builds from deliberately restrictive sources and executes representative imports as UID/GID 10001. Independent review of that fix raised two bounded test-hardening findings — a Docker cache ambiguity and the ordering of the permission check — and both were corrected and re-reviewed before the release went out. The accepted source was rebuilt from a clean checkout, and General Worker and delegated Research smoke tests passed before publication.
+          </p>
+
+          <aside class="learning-takeaway">
+            <h3>What I learned</h3>
+            <p>
+              Passing tests and review are evidence, not proof — this time the deployment itself caught the bug. Different validation layers catch different classes of defects, which is why the release needed a clean-checkout build and live smoke tests on top of the suite. Trust but verify; keep the human in the loop.
+            </p>
+          </aside>
+        </article>
+      </section>
+
       <section class="section learning-cycle" aria-labelledby="learning-cycle-title">
         <div class="section-header">
           <h2 class="section-title" id="learning-cycle-title">The loop I return to</h2>
