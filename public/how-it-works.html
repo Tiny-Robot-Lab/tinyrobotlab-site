@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Tiny Robot Works — Tiny Robot Lab</title>
-  <meta name="description" content="Runtime mechanics in Tiny Agent Lab, the current project within Tiny Robot Lab: task dispatch, research evidence evaluation, and inference fallback.">
+  <meta name="description" content="Runtime mechanics in Tiny Agent Lab, the current project within Tiny Robot Lab: task dispatch, research evidence evaluation, inference fallback, and governed Research-to-Analysis collaboration.">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="How Tiny Robot Works — Tiny Robot Lab">
-  <meta property="og:description" content="Runtime mechanics in Tiny Agent Lab, the current project within Tiny Robot Lab: task dispatch, research evidence evaluation, and inference fallback.">
+  <meta property="og:description" content="Runtime mechanics in Tiny Agent Lab, the current project within Tiny Robot Lab: task dispatch, research evidence evaluation, inference fallback, and governed Research-to-Analysis collaboration.">
   <meta property="og:url" content="https://tinyrobotlab.com/how-it-works.html">
   <meta property="og:image" content="assets/logo.png">
 
@@ -90,7 +90,7 @@
           <li>
             <div>
               <h3>Capability assessment</h3>
-              <p>The deterministic router proposes <code>general</code> or <code>research</code> and records its assessment signals. The application use case accepts an advisor for ambiguous assessments, but the normal v0.5.0 application composition does not wire one.</p>
+              <p>The deterministic router proposes <code>general</code> or <code>research</code> and records its assessment signals. The application use case accepts an advisor for ambiguous assessments, but the default composition leaves it unwired — and the default Research path completes locally. Delegation in the public demonstration is enabled by deployment configuration: Research-routed tasks delegate a bounded Analysis wave, while General Worker tasks do not.</p>
             </div>
           </li>
           <li>
@@ -240,10 +240,85 @@
         </aside>
       </section>
 
-      <!-- Section 4: Observability -->
+      <!-- Section 4: Governed Multi-Agent Collaboration -->
       <section class="section how-it-works-section">
         <div class="section-header">
-          <h2 class="section-title">4. Observable AI in Practice</h2>
+          <h2 class="section-title">4. Governed Multi-Agent Collaboration</h2>
+          <p class="section-lead">
+            Since v0.6.0, a Research task can delegate bounded specialist work and resume from it. The Research Agent proposes the work; the platform authorizes it, tracks it, and hands back the results.
+          </p>
+        </div>
+
+        <ol class="technical-sequence">
+          <li>
+            <div>
+              <h3>Research routing</h3>
+              <p>A Research-routed task runs its initial turn: retrieval, evidence evaluation, and sealed research material — fixed in place for the delegated child work, not rewritten underneath it — staged for later use. General Worker tasks never delegate.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Delegation proposal</h3>
+              <p>The Research parent proposes a bounded wave of Analysis work instead of doing everything in one turn.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Platform acceptance</h3>
+              <p>The platform validates the proposal and accepts three Analysis children: security, reliability, and operations/capacity analysis.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Parent yields</h3>
+              <p>The initial Research turn ends. The parent waits for its children without holding an executor slot.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Authoritative barrier</h3>
+              <p>The platform tracks a <code>WAIT_ALL</code> barrier over the required children: each one must reach a terminal outcome. The deployment has one Analysis runtime, so the three children may run one after another.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Barrier resolution</h3>
+              <p>With the demonstration policy, the wave resolves <code>SATISFIED</code> once every required child has reached a terminal outcome — a child that failed or timed out still counts. The barrier records that the required child work has finished or otherwise ended, so the parent continuation can be released with the recorded outcomes.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Resumed turn</h3>
+              <p>A Research Agent claims the continuation and executes a new fenced resumed turn, so an older claim cannot come back later and overwrite it. It can be a different runtime instance than the one that ran the initial turn.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Synthesis</h3>
+              <p>The resumed turn combines its own staged research with the accepted child contributions into the final result.</p>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="caveat-box engineering-note">
+          <div class="caveat-heading">
+            <span>Three different surfaces</span>
+          </div>
+          <ul class="caveat-list">
+            <li><strong>Collaboration Lifecycle card.</strong> The console card reads the authoritative collaboration projection — parent, wave, barrier, children, contributions. It shows state; it controls nothing.</li>
+            <li><strong>Authenticated trace API.</strong> The full cross-agent execution trace is a separate credentialed API. The public console does not call it.</li>
+            <li><strong>Future Execution Story.</strong> A non-real-time execution-tree view of what happened is planned. It did not ship in v0.6.0.</li>
+          </ul>
+          <p>
+            Telemetry and events remain observational: they describe what happened but do not control lifecycle or barrier state, which live in the platform's authoritative records.
+          </p>
+        </aside>
+      </section>
+
+      <!-- Section 5: Observability -->
+      <section class="section how-it-works-section">
+        <div class="section-header">
+          <h2 class="section-title">5. Observable AI in Practice</h2>
           <p class="section-lead">
             Routing records, task results, and operational events expose parts of each run. They reduce the need to guess about decisions and failures, though event delivery is best-effort.
           </p>

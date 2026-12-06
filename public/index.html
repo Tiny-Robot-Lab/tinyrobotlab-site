@@ -84,7 +84,7 @@
         </div>
         <div>
           <dt>Package version</dt>
-          <dd><code>0.5.0</code></dd>
+          <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.0"><code>0.6.0</code></a></dd>
         </div>
         <div>
           <dt>License</dt>
@@ -102,14 +102,14 @@
         <div>
           <h2 id="architecture-title">A view of the moving parts</h2>
         </div>
-        <p>The Tiny Agent Lab architecture diagram lays out the console, orchestration, transport, agents, and provider boundaries.</p>
+        <p>This diagram shows the released v0.5.0 topology: console, orchestration, transport, agents, and provider boundaries. It predates the v0.6.0 collaboration flow, which <a href="how-it-works.html">How It Works</a> and <a href="roadmap.html">the roadmap</a> describe.</p>
       </div>
       <figure class="home-architecture">
         <a href="assets/architecture.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the full system architecture SVG">
-          <img src="assets/architecture.svg" alt="Tiny Agent Lab v0.5.0 runtime topology and separate shared tool foundations." width="1200" height="1090">
+          <img src="assets/architecture.svg" alt="Released v0.5.0 runtime topology and separate shared tool foundations. The diagram predates the v0.6.0 collaboration flow." width="1200" height="1090">
         </a>
         <figcaption>
-          <span>System architecture · Tiny Agent Lab</span>
+          <span>Released v0.5.0 system architecture · Tiny Agent Lab</span>
           <a href="assets/architecture.svg" target="_blank" rel="noopener noreferrer">Open the SVG</a>
         </figcaption>
       </figure>
@@ -120,7 +120,7 @@
         <h2 id="why-title">Why I built this</h2>
         <div>
           <p>
-            I built Tiny Agent Lab to understand the work around a model call. I’m exploring task routing, provider fallback, and observability so I can see what actually happened. I’ve also built the foundations for governed tool use, though they are not yet wired into normal task execution.
+            I built Tiny Agent Lab to understand the work around a model call. Right now I’m exploring how a Research parent can hand bounded work to Analysis specialists, wait while that work happens, and resume from their contributions — with the platform owning the handoff, not the model. The governed tool-use foundations from v0.5.0 are still there, still unwired into normal task execution.
           </p>
           <p>
             Reading only goes so far. I use working code, explicit architecture, and honest lessons to make the decisions and mistakes easier to examine, not to present this as a finished product.
@@ -142,7 +142,7 @@
             <span class="home-index-number">01</span>
             <span class="home-index-copy">
               <strong>How It Works</strong>
-              <span>Follow task routing, execution, and the research pipeline.</span>
+              <span>Follow task routing, execution, the research pipeline, and bounded Research-to-Analysis collaboration.</span>
             </span>
             <span class="home-index-arrow" aria-hidden="true">→</span>
           </a>
@@ -184,11 +184,11 @@
       <div class="container home-note-inner">
         <p class="home-note-label">Engineering note</p>
         <div>
-          <h2 id="note-title">A passing suite can still miss a cross-candidate bug.</h2>
+          <h2 id="note-title">A green suite is not the end of verification.</h2>
           <p>
-            In Tiny Agent Lab, a review of the research evidence scorer found that a stale loop variable could carry one candidate’s raw score into another. The fix and a regression test made that edge case explicit.
+            In Tiny Agent Lab, extensive tests, review, CI, and CodeQL had all passed — then a real deployment from a clean checkout exposed an image-permission assumption. The runtime dropped to its unprivileged identity exactly as designed, and the application source it needed to read was unreadable. The fix changed how the image is packaged, not the security boundary.
           </p>
-          <a href="learning.html">Read the learning note <span aria-hidden="true">→</span></a>
+          <a href="learning.html#issue-289-title">Read the learning note <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </aside>
