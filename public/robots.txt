@@ -1,0 +1,14 @@
+# Tiny Robot Lab
+# Public educational website
+#
+# Search indexing and AI-assisted retrieval are welcome.
+# AI model training is not authorized by this policy.
+#
+# Content Signals express usage preferences,
+# not technical access restrictions.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://tinyrobotlab.com/sitemap.xml
