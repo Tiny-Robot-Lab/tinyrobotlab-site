@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Current Capabilities &amp; Roadmap — Tiny Robot Lab</title>
-  <meta name="description" content="Current Tiny Agent Lab release capabilities, v0.6.0 multi-agent collaboration, and documented runtime boundaries within the Tiny Robot Lab learning project.">
+  <meta name="description" content="Current Tiny Agent Lab release capabilities, the v0.6.5 Execution Story operator slice, and documented runtime boundaries within the Tiny Robot Lab learning project.">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Current Capabilities &amp; Roadmap — Tiny Robot Lab">
-  <meta property="og:description" content="Current Tiny Agent Lab release capabilities, v0.6.0 multi-agent collaboration, and documented runtime boundaries within the Tiny Robot Lab learning project.">
+  <meta property="og:description" content="Current Tiny Agent Lab release capabilities, the v0.6.5 Execution Story operator slice, and documented runtime boundaries within the Tiny Robot Lab learning project.">
   <meta property="og:url" content="https://tinyrobotlab.com/roadmap.html">
   <meta property="og:image" content="assets/logo.png">
 
@@ -72,14 +72,75 @@
         <dl class="roadmap-status-strip" aria-label="Release and milestone status">
           <div>
             <dt>Latest release</dt>
-            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.0"><code>v0.6.0</code></a></dd>
+            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.5"><code>v0.6.5</code></a></dd>
           </div>
           <div>
             <dt>Released milestone</dt>
-            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/milestone/4">v0.6.0 - Multi-Agent Collaboration</a> <span class="roadmap-status">Released</span></dd>
+            <dd><a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.5">v0.6.5 - Execution Story Operator Slice</a> <span class="roadmap-status">Released</span></dd>
           </div>
         </dl>
       </header>
+
+      <section class="section roadmap-section">
+        <div class="section-header">
+          <h2 class="section-title">Released: v0.6.5 - Execution Story Operator Slice</h2>
+          <p class="section-lead">
+            An authorized operator can ask what a collaborative task recorded, after the fact. It is operator-only: not a public console feature, and not a full execution tree. See the <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/releases/tag/v0.6.5">v0.6.5 release</a> and the <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/blob/main/docs/releases/v0.6.5.md">release notes</a>.
+          </p>
+        </div>
+        <div class="roadmap-table-wrap">
+          <table class="roadmap-table">
+            <caption>Released capabilities and representative v0.6.5 evidence</caption>
+            <thead>
+              <tr>
+                <th scope="col">Work area</th>
+                <th scope="col">Verified state</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Execution Story</th>
+                <td>
+                  <p>Implemented: authenticated <code>execution-story/v1</code> for one root task and its direct children, readable only with the <code>trace_reader</code> capability. There is no anonymous access and no story viewer in the console.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Explanations</th>
+                <td>
+                  <p>Implemented: deterministic. The server builds the account from closed, versioned templates. No model writes it, and each statement says what it rests on. It reports recorded state; it does not explain why an agent was chosen.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><code>trace/v2</code></th>
+                <td>
+                  <p>Implemented: an authenticated structural view with lifecycle status, barrier policy, and wave resolution. Inconsistent records are refused rather than narrated.</p>
+                  <p class="roadmap-evidence">Checked in local validation, not separately in production.</p>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Research delegation</th>
+                <td>
+                  <p>Verified in production: a delegated Research task completed with three Analysis children, and its Execution Story was read. In this path the children and the final synthesis are deterministic.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="roadmap-boundaries">
+          <li>
+            <strong>Reads during a change can be inconsistent or fail.</strong>
+            <p>In v0.6.5, task result and collaboration reads can mix states while a task is changing. Trace and story reads that overlap a change can return HTTP 409 or 500.</p>
+          </li>
+          <li>
+            <strong>Rollback and recovery are not validated.</strong>
+            <p>Rolling back to v0.6.0 after upgrading, and recovering from failures, have not been validated.</p>
+          </li>
+          <li>
+            <strong>The three analyses can be identical.</strong>
+            <p>The deterministic analyzer does not yet use a child's stated intent. The <a href="https://github.com/Tiny-Robot-Lab/autonomous-agent-lab/blob/main/docs/releases/v0.6.5.md">release notes</a> list the other limitations.</p>
+          </li>
+        </ul>
+      </section>
 
       <section class="section roadmap-section">
         <div class="section-header">
@@ -149,7 +210,7 @@
 
       <section class="section roadmap-section">
         <div class="section-header">
-          <h2 class="section-title">Boundaries of this release</h2>
+          <h2 class="section-title">Boundaries of v0.6.0</h2>
           <p class="section-lead">
             What v0.6.0 does not do. These are limits I know about, not claims about agent systems in general.
           </p>
@@ -168,7 +229,7 @@
             <p>Visitors see the Collaboration Lifecycle card. The credentialed trace API is a separate surface.</p>
           </li>
           <li>
-            <strong>No Execution Story yet.</strong>
+            <strong>No Execution Story in this release.</strong>
             <p>The non-real-time execution-tree view is post-v0.6.0 work, as is runtime discovery and recovery activation.</p>
           </li>
           <li>
@@ -331,13 +392,13 @@
         <div class="section-header">
           <h2 class="section-title">What’s Next</h2>
           <p class="section-lead">
-            The next priority after v0.6.0 is described first, without a version assignment. The milestones below are my current direction, not fixed promises; experiments and lessons may change the path.
+            Work left over from the Execution Story and v0.6.0 is described first, without a version assignment. The milestones below are my current direction, not fixed promises; experiments and lessons may change the path.
           </p>
         </div>
         <ul class="roadmap-boundaries">
           <li>
-            <strong>Next priority: Execution Story <span class="roadmap-status">Next</span></strong>
-            <p>A non-real-time execution-tree view that helps visitors understand what a collaborative task did, in what order, and why. This work is not assigned to a release version yet.</p>
+            <strong>Execution-tree view <span class="roadmap-status">Planned</span></strong>
+            <p>A non-real-time execution-tree view that helps visitors understand what a collaborative task did, in what order, and why. v0.6.5 delivered only the operator slice; this work is not assigned to a release version yet.</p>
           </li>
           <li>
             <strong>Runtime work discovery and recovery <span class="roadmap-status">Planned</span></strong>
